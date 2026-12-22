@@ -1,654 +1,621 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salah Ud Din Satti | Infrastructure Security Portfolio</title>
-<meta name="description" content="Portfolio of Salahuddin Satti — cybersecurity, SOC analysis and digital products by Whatever Digi Studio Co.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#0f172a',
-                        cardBg: '#1e293b',
-                        accentCyan: '#06b6d4',
-                        accentBlue: '#3b82f6'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        #matrixCanvas {
-            opacity: 0.12;
-        }
-        :root {
-            color-scheme: dark;
-            --surface: #101827;
-            --surface-raised: rgba(21, 32, 51, 0.88);
-            --line: rgba(148, 163, 184, 0.16);
-            --cyan-glow: rgba(34, 211, 238, 0.12);
-        }
-        html {
-            scroll-padding-top: 5.5rem;
-            scrollbar-color: #334155 #0b1220;
-        }
-        body {
-            background:
-                radial-gradient(ellipse at 76% 8%, rgba(37, 99, 235, 0.13), transparent 34rem),
-                radial-gradient(ellipse at 8% 34%, rgba(124, 58, 237, 0.08), transparent 30rem),
-                #0b1220;
-        }
-        header {
-            background-color: rgba(11, 18, 32, 0.88) !important;
-            border-color: var(--line) !important;
-            box-shadow: 0 12px 36px rgba(2, 6, 23, 0.22);
-        }
-        [class~="bg-cardBg"] {
-            background: linear-gradient(145deg, var(--surface-raised), rgba(15, 23, 42, 0.9));
-            border-color: var(--line) !important;
-            box-shadow: 0 14px 36px rgba(2, 6, 23, 0.12);
-        }
-        section[id] {
-            scroll-margin-top: 5.5rem;
-        }
-        .project-intro-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            margin: -1.5rem 0 1.5rem;
-        }
-        .project-section-intro {
-            max-width: 54rem;
-            margin: 0;
-            color: #a9b7cb;
-            font-size: 0.94rem;
-            line-height: 1.65;
-        }
-        .projects-index-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            min-height: 42px;
-            flex: none;
-            padding: 0.55rem 0.85rem;
-            border: 1px solid rgba(103, 232, 249, 0.35);
-            border-radius: 0.7rem;
-            color: #a5f3fc;
-            background: rgba(8, 145, 178, 0.1);
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-decoration: none;
-        }
-        .projects-index-link:hover {
-            color: #fff;
-            border-color: rgba(103, 232, 249, 0.7);
-            background: rgba(8, 145, 178, 0.18);
-        }
-        .project-blueprint-card {
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
-            background: linear-gradient(145deg, rgba(21, 32, 51, 0.96), rgba(10, 18, 32, 0.97));
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            box-shadow: 0 14px 36px rgba(2, 6, 23, 0.2);
-            transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-        }
-        .project-blueprint-card::before {
-            content: "";
-            position: absolute;
-            inset: 0 0 auto;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--project-accent), rgba(129, 140, 248, 0.75), transparent);
-            opacity: 0.9;
-        }
-        .project-blueprint-card--triage { --project-accent: #67e8f9; }
-        .project-blueprint-card--atlas { --project-accent: #a5b4fc; }
-        .project-blueprint-card--logpulse { --project-accent: #7dd3fc; }
-        .project-blueprint-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(103, 232, 249, 0.42);
-            box-shadow: 0 20px 44px rgba(2, 6, 23, 0.32), 0 0 24px rgba(34, 211, 238, 0.07);
-        }
-        .project-blueprint-card:focus-within {
-            border-color: rgba(103, 232, 249, 0.58);
-            box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.18), 0 18px 40px rgba(2, 6, 23, 0.28);
-        }
-        .project-blueprint-card h3 { overflow-wrap: anywhere; }
-        .project-card-category { color: var(--project-accent); }
-        .project-chip-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin: 0 0 0.85rem;
-        }
-        .project-chip {
-            display: inline-flex;
-            align-items: center;
-            min-height: 25px;
-            padding: 0.2rem 0.5rem;
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            border-radius: 999px;
-            color: #bac8dc;
-            background: rgba(8, 15, 28, 0.7);
-            font-size: 0.65rem;
-            letter-spacing: 0.035em;
-        }
-        .project-card-links a {
-            display: inline-flex;
-            align-items: center;
-            min-height: 42px;
-            padding: 0.35rem 0.1rem;
-            border-bottom: 1px solid transparent;
-            color: #a5f3fc;
-            text-decoration: none;
-        }
-        .project-card-links a:hover {
-            color: #fff;
-            border-bottom-color: var(--project-accent);
-        }
-        @media (max-width: 700px) {
-            .project-intro-row {
-                align-items: flex-start;
-                flex-direction: column;
-                margin-top: -1.1rem;
-            }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .project-blueprint-card:hover { transform: none; }
-        }
-        a, [class~="group"] {
-            -webkit-tap-highlight-color: transparent;
-        }
-        a:focus-visible {
-            outline: 2px solid #67e8f9;
-            outline-offset: 4px;
-            border-radius: 0.35rem;
-        }
-        a:not([href^="#"]):hover,
-        [class~="group"]:hover {
-            filter: drop-shadow(0 0 14px var(--cyan-glow));
-        }
-        footer {
-            color: #94a3b8 !important;
-            border-color: var(--line) !important;
-        }
-        /* Smooth typing text blink animation */
-        .typing-cursor::after {
-            content: '|';
-            animation: blink 0.8s infinite;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto !important; }
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salahuddin Satti — SOC Surveillance &amp; Infrastructure Analyst | Dubai</title>
+<meta name="description" content="Salahuddin Satti is a Dubai-based SOC Surveillance & Infrastructure Analyst with 4+ years across security operations, CCTV/VMS infrastructure, log analysis, phishing investigation and AI-assisted defensive tooling.">
+<meta name="author" content="Salahuddin Satti">
+<meta name="theme-color" content="#0B0E14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salahuddin Satti — SOC Surveillance & Infrastructure Analyst">
+<meta property="og:description" content="Security operations, surveillance infrastructure and defensive automation from Dubai, UAE. 4+ years, SIRA-licensed, builder of open-source SOC tools.">
+<meta property="og:url" content="https://github.com/SSatti38">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Salahuddin Satti — SOC & Infrastructure Analyst">
+<meta name="twitter:description" content="SOC triage, SIEM log analysis, phishing investigation, CCTV/VMS infrastructure and AI-assisted workflows. Dubai, UAE.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322D3EE'/%3E%3Cstop offset='1' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230B0E14'/%3E%3Ctext x='50' y='66' font-size='44' font-family='Arial,sans-serif' font-weight='700' fill='url(%23g)' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { ink:'#0B0E14', panel:'#111827', cyanx:'#22D3EE', violetx:'#A78BFA' },
+      fontFamily: { sans:['Inter','ui-sans-system','system-ui','sans-serif'], mono:['JetBrains Mono','ui-monospace','SFMono-Regular','monospace'] },
+      boxShadow: { glow:'0 0 40px rgba(34,211,238,.18)', card:'0 20px 50px rgba(0,0,0,.45)' }
+    }
+  }
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cyan:#22D3EE;--violet:#A78BFA}
+  html{scroll-behavior:smooth}
+  body{background:#0B0E14;color:#E5E7EB;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+  ::selection{background:rgba(34,211,238,.35)}
+  .grad{background:linear-gradient(92deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grad-bg{background:linear-gradient(92deg,var(--cyan),var(--violet))}
+  .glass{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px)}
+  .grid-bg{background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,black 40%,transparent 100%)}
+  .orb{position:absolute;border-radius:9999px;filter:blur(70px);opacity:.5;pointer-events:none}
+  .card{position:relative;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;transform-style:preserve-3d;will-change:transform}
+  .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(34,211,238,.7),transparent 40%,transparent 60%,rgba(167,139,250,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+  .card:hover::before{opacity:1}
+  .card:hover{box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 36px rgba(34,211,238,.14)}
+  .chip{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+  .filter-btn{transition:all .25s}
+  .filter-btn[aria-pressed="true"]{background:linear-gradient(92deg,var(--cyan),var(--violet));color:#0B0E14;border-color:transparent;font-weight:700}
+  .marquee{display:flex;gap:2.5rem;width:max-content;animation:marquee 32s linear infinite}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  .marquee-wrap:hover .marquee{animation-play-state:paused}
+  .caret::after{content:"▍";color:var(--cyan);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .skill-fill{width:0;transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+  #progress{transform-origin:left;transform:scaleX(0)}
+  #cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(34,211,238,.10),rgba(167,139,250,.05) 45%,transparent 70%);transform:translate(-50%,-50%);z-index:1;display:none}
+  @media (hover:hover) and (pointer:fine){#cursor-glow{display:block}}
+  .reveal{opacity:0;transform:translateY(28px)}
+  .no-js .reveal,.reduced .reveal{opacity:1;transform:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  .timeline-dot{box-shadow:0 0 0 5px rgba(34,211,238,.12),0 0 18px rgba(34,211,238,.55)}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .marquee{animation:none;flex-wrap:wrap;width:auto}
+    .reveal{opacity:1;transform:none}
+    #cursor-glow{display:none!important}
+  }
+</style>
 </head>
-<body class="bg-darkBg text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-white">
+<body class="antialiased">
+<div id="cursor-glow" aria-hidden="true"></div>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-cyan-400 focus:text-slate-950 focus:px-4 focus:py-2 focus:rounded-lg font-semibold">Skip to content</a>
 
-    <header class="fixed top-0 left-0 w-full bg-darkBg/80 backdrop-blur-md z-50 border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-sm sm:text-base font-extrabold bg-gradient-to-r from-accentCyan to-accentBlue bg-clip-text text-transparent tracking-wider uppercase">
-                Salah Ud Din Satti
-            </a>
-            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
-                <a href="#about" class="hover:text-accentCyan transition-colors duration-300">About</a>
-                <a href="#skills" class="hover:text-accentCyan transition-colors duration-300">Core Competencies</a>
-                <a href="#experience" class="hover:text-accentCyan transition-colors duration-300">Experience</a>
-                <a href="#projects" class="hover:text-accentCyan transition-colors duration-300">Projects</a>
-                <a href="#certifications" class="hover:text-accentCyan transition-colors duration-300">Certifications</a>
-                <a href="#education" class="hover:text-accentCyan transition-colors duration-300">Education</a>
-            </nav>
-            <a href="mailto:salahuddin.satti1798@gmail.com" class="px-4 py-2 border border-accentCyan/50 rounded-lg text-sm text-accentCyan hover:bg-accentCyan hover:text-darkBg font-semibold transition-all duration-300 shadow-[0_0_15px_rgba(6,182,212,0.15)] hover:shadow-[0_0_25px_rgba(6,182,212,0.4)]">
-                Contact Me
-            </a>
+<!-- NAV -->
+<header class="fixed inset-x-0 top-0 z-50">
+  <div id="progress" class="h-[3px] grad-bg" aria-hidden="true"></div>
+  <nav class="glass border-x-0 border-t-0" aria-label="Primary">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 font-extrabold tracking-tight text-white">
+        <span class="grid place-items-center w-9 h-9 rounded-xl grad-bg text-slate-950 text-sm font-black" aria-hidden="true">SS</span>
+        <span>Salahuddin <span class="grad">Satti</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a class="hover:text-white" href="#about">About</a>
+        <a class="hover:text-white" href="#experience">Experience</a>
+        <a class="hover:text-white" href="#skills">Skills</a>
+        <a class="hover:text-white" href="#projects">Projects</a>
+        <a class="hover:text-white" href="#credentials">Credentials</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/SSatti38" target="_blank" rel="noopener" class="chip hidden sm:inline-flex px-3.5 py-2 rounded-full text-sm hover:border-cyan-300/60">GitHub ↗</a>
+        <a href="#contact" class="grad-bg text-slate-950 font-bold px-4 py-2 rounded-full text-sm hover:opacity-90">Contact</a>
+        <button id="menu-btn" class="md:hidden chip rounded-lg px-3 py-2" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-5 pb-5 pt-1 text-slate-200">
+      <div class="grid gap-1 text-[15px]">
+        <a class="py-2" href="#about">About</a><a class="py-2" href="#experience">Experience</a>
+        <a class="py-2" href="#skills">Skills</a><a class="py-2" href="#projects">Projects</a>
+        <a class="py-2" href="#credentials">Credentials</a><a class="py-2" href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section id="top" class="relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
+  <div class="absolute inset-0 grid-bg" aria-hidden="true"></div>
+  <canvas id="hero-canvas" class="absolute inset-0 w-full h-full opacity-70" aria-hidden="true"></canvas>
+  <div class="orb w-[480px] h-[480px] bg-cyan-500/40 -top-40 -left-32" aria-hidden="true"></div>
+  <div class="orb w-[520px] h-[520px] bg-violet-500/35 top-10 -right-40" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-5 lg:px-8 grid lg:grid-cols-[1.15fr_.85fr] gap-14 items-center">
+    <div>
+      <p class="reveal inline-flex items-center gap-2 chip rounded-full px-3.5 py-1.5 text-xs font-mono text-cyan-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+        DUBAI, UAE · SIRA-LICENSED CCTV OPERATOR
+      </p>
+      <h1 class="reveal mt-6 text-5xl sm:text-6xl xl:text-7xl font-black leading-[1.02] tracking-tight text-white">
+        Salahuddin<br><span class="grad">Satti</span>
+      </h1>
+      <p class="reveal mt-6 text-xl sm:text-2xl text-slate-200 font-medium min-h-[2.2em]">
+        <span id="rotator" class="caret">SOC Surveillance &amp; Infrastructure Analyst</span>
+      </p>
+      <p class="reveal mt-4 max-w-2xl text-slate-400 leading-relaxed text-[17px]">
+        I watch the signals others miss — triaging SOC alerts, analysing logs, investigating phishing,
+        and keeping IP camera, NVR and VMS infrastructure dependable. Four-plus years across the UAE,
+        Pakistan and UK-remote security operations, now building open-source defensive tools and
+        AI-assisted workflows that make analysts faster.
+      </p>
+      <div class="reveal mt-8 flex flex-wrap gap-3">
+        <a href="#projects" class="grad-bg text-slate-950 font-bold px-6 py-3.5 rounded-full hover:opacity-90 shadow-glow">Explore projects →</a>
+        <a href="https://www.linkedin.com/in/salahuddin-satti-308321147" target="_blank" rel="noopener" class="glass px-6 py-3.5 rounded-full font-semibold hover:border-cyan-300/50">LinkedIn ↗</a>
+        <a href="mailto:salahuddin.satti1798@gmail.com" class="glass px-6 py-3.5 rounded-full font-semibold hover:border-violet-300/50">Email me</a>
+      </div>
+
+      <dl class="reveal mt-12 grid grid-cols-3 max-w-lg gap-6">
+        <div><dt class="sr-only">Years of experience</dt><dd class="text-4xl font-black text-white"><span class="counter" data-target="4">0</span><span class="grad">+</span></dd><dd class="text-xs uppercase tracking-widest text-slate-500 mt-1">Years experience</dd></div>
+        <div><dt class="sr-only">Repositories</dt><dd class="text-4xl font-black text-white"><span class="counter" data-target="30">0</span><span class="grad">+</span></dd><dd class="text-xs uppercase tracking-widest text-slate-500 mt-1">Repositories</dd></div>
+        <div><dt class="sr-only">Defensive AI skills</dt><dd class="text-4xl font-black text-white"><span class="counter" data-target="12">0</span></dd><dd class="text-xs uppercase tracking-widest text-slate-500 mt-1">AI skills pack</dd></div>
+      </dl>
+    </div>
+
+    <!-- Terminal card -->
+    <div class="reveal relative" aria-label="Analyst snapshot">
+      <div class="absolute -inset-4 bg-gradient-to-br from-cyan-500/20 to-violet-500/20 blur-2xl rounded-[2rem]" aria-hidden="true"></div>
+      <div class="card glass rounded-3xl shadow-card overflow-hidden relative">
+        <div class="flex items-center gap-2 px-5 py-3.5 border-b border-white/10 bg-white/[.03]">
+          <span class="w-3 h-3 rounded-full bg-rose-400/80"></span><span class="w-3 h-3 rounded-full bg-amber-300/80"></span><span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+          <span class="ml-3 font-mono text-xs text-slate-400">analyst@dubai — soc-console</span>
         </div>
-    </header>
-
-    <section id="about" class="relative min-h-screen flex items-center pt-24 pb-12 px-6 overflow-hidden">
-        <canvas id="matrixCanvas" class="absolute top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
-
-        <div class="relative max-w-4xl mx-auto text-center md:text-left md:flex md:items-center md:space-x-12 z-10">
-            <div class="flex-1 space-y-6">
-                <div class="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 rounded-full text-xs font-semibold tracking-wider text-accentCyan uppercase">
-                    Ready for European Relocation / HQP Track
-                </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
-                    Salah Ud Din Satti
-                </h1>
-                
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-400 min-h-[40px]">
-                    <div id="typewriter" class="text-accentCyan tracking-wide typing-cursor inline">SOC Surveillance Analyst</div>
-                </h2>
-
-                <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
-                    Computer Science graduate with 4 years of hands-on experience managing, securing, and optimizing enterprise-grade IP surveillance networks and critical control center infrastructure in Dubai. Seamlessly bridging the gap between physical infrastructure environments and digital network defense.
-                </p>
-                
-                <div class="flex flex-wrap justify-center md:justify-start gap-4 text-sm text-slate-400">
-                    <div><i class="fa-solid fa-location-dot text-accentCyan mr-2"></i>Dubai, UAE</div>
-                    <div><i class="fa-solid fa-phone text-accentCyan mr-2"></i>+971 551027348</div>
-                    <div><i class="fa-solid fa-envelope text-accentCyan mr-2"></i>salahuddin.satti1798@gmail.com</div>
-                </div>
-                
-                <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center md:justify-start">
-                    <a href="https://www.linkedin.com/in/salahuddin-satti-308321147" target="_blank" class="px-6 py-3 bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-bold rounded-lg hover:scale-[1.03] transition-transform duration-300 flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20">
-                        <i class="fa-brands fa-linkedin text-lg"></i> Connect on LinkedIn
-                    </a>
-                    <a href="#experience" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-lg hover:scale-[1.03] transition-transform duration-300 border border-slate-700 text-center">
-                        View Experience
-                    </a>
-                </div>
-            </div>
+        <div class="p-6 font-mono text-[13px] leading-7 text-slate-300">
+          <p><span class="text-cyan-300">$</span> whoami</p>
+          <p class="text-white">salahuddin_satti · SOC &amp; infrastructure</p>
+          <p class="mt-3"><span class="text-cyan-300">$</span> focus --current</p>
+          <p><span class="text-violet-300">▸</span> alert triage &amp; SIEM log analysis</p>
+          <p><span class="text-violet-300">▸</span> phishing investigation · IOC handling</p>
+          <p><span class="text-violet-300">▸</span> CCTV / NVR / VMS infrastructure health</p>
+          <p><span class="text-violet-300">▸</span> AI-assisted defensive automation</p>
+          <p class="mt-3"><span class="text-cyan-300">$</span> status</p>
+          <p><span class="text-emerald-300">●</span> monitoring · Dubai, UAE · EN C1 / UR · PA native</p>
         </div>
-    </section>
-
-    <section id="skills" class="py-20 bg-slate-900/50 border-y border-slate-800 px-6">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl font-bold text-white mb-2 text-center md:text-left">Core Competencies & Stack</h2>
-            <div class="w-20 h-1 bg-gradient-to-r from-accentCyan to-accentBlue mb-12 mx-auto md:mx-0"></div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-accentCyan/40 hover:scale-[1.02] transition-all duration-300 group">
-                    <div class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center mb-4 text-accentCyan group-hover:bg-accentCyan group-hover:text-darkBg transition-all duration-300">
-                        <i class="fa-solid fa-shield-halved text-xl"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Infrastructure Security</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">IP Camera Networking, NVR/VMS Systems, Network Access Control (NAC), and secure video data encryption architecture.</p>
-                </div>
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-accentCyan/40 hover:scale-[1.02] transition-all duration-300 group">
-                    <div class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center mb-4 text-accentCyan group-hover:bg-accentCyan group-hover:text-darkBg transition-all duration-300">
-                        <i class="fa-solid fa-network-wired text-xl"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Networking Fundamentals</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Solid handling of TCP/IP suite, localized routing and switching logic, DNS architectures, port configurations, and firewalls.</p>
-                </div>
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-accentCyan/40 hover:scale-[1.02] transition-all duration-300 group">
-                    <div class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center mb-4 text-accentCyan group-hover:bg-accentCyan group-hover:text-darkBg transition-all duration-300">
-                        <i class="fa-solid fa-terminal text-xl"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Cybersecurity & Defenses</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Real-time alert parsing, log analysis, threat surface mitigation, and defensive validation inside SOC frameworks.</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800">
-                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-code text-accentCyan"></i> Technical Skills
-                    </h3>
-                    <div class="space-y-3 text-sm">
-                        <div class="flex justify-between border-b border-slate-800 pb-2">
-                            <span class="text-slate-300 font-medium">Python</span>
-                            <span class="text-slate-500 italic">Basics of Python Programming</span>
-                        </div>
-                        <div class="flex justify-between border-b border-slate-800 pb-2">
-                            <span class="text-slate-300 font-medium">JavaScript</span>
-                            <span class="text-slate-500 italic">Basics of JavaScript</span>
-                        </div>
-                        <div class="flex justify-between border-b border-slate-800 pb-2">
-                            <span class="text-slate-300 font-medium">HTML</span>
-                            <span class="text-slate-500 italic">Basics of HTML</span>
-                        </div>
-                        <div class="flex justify-between pb-1">
-                            <span class="text-slate-300 font-medium">Swift</span>
-                            <span class="text-slate-500 italic">Basics of Swift</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800">
-                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-language text-accentCyan"></i> Spoken Languages
-                    </h3>
-                    <div class="space-y-4">
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300 font-medium">English</span>
-                                <span class="text-accentCyan text-xs">Professional Working Proficiency</span>
-                            </div>
-                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                <div class="bg-gradient-to-r from-accentCyan to-accentBlue h-full w-[85%]"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-300 font-medium">Urdu / Punjabi</span>
-                                <span class="text-accentCyan text-xs">Native or Bilingual Proficiency</span>
-                            </div>
-                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                                <div class="bg-gradient-to-r from-accentCyan to-accentBlue h-full w-full"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+        <div class="px-6 pb-6 flex flex-wrap gap-2">
+          <span class="chip rounded-full px-3 py-1 text-xs">SOC Triage</span>
+          <span class="chip rounded-full px-3 py-1 text-xs">SIEM</span>
+          <span class="chip rounded-full px-3 py-1 text-xs">Phishing IR</span>
+          <span class="chip rounded-full px-3 py-1 text-xs">VMS / NVR</span>
+          <span class="chip rounded-full px-3 py-1 text-xs">Python</span>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section id="experience" class="py-20 px-6">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-bold text-white mb-2">Professional Experience</h2>
-            <div class="w-20 h-1 bg-gradient-to-r from-accentCyan to-accentBlue mb-12"></div>
+<!-- MARQUEE -->
+<section aria-label="Tools and disciplines" class="relative border-y border-white/[.07] bg-white/[.02] py-5 overflow-hidden marquee-wrap">
+  <div class="marquee font-mono text-sm text-slate-400" id="marquee">
+    <span>SIEM LOG ANALYSIS</span><span class="text-cyan-400">◆</span><span>ALERT TRIAGE</span><span class="text-violet-400">◆</span>
+    <span>PHISHING INVESTIGATION</span><span class="text-cyan-400">◆</span><span>INCIDENT RESPONSE</span><span class="text-violet-400">◆</span>
+    <span>THREAT INTEL / IOC</span><span class="text-cyan-400">◆</span><span>IP CAMERA · NVR · VMS</span><span class="text-violet-400">◆</span>
+    <span>NAC</span><span class="text-cyan-400">◆</span><span>TCP/IP · DNS · FIREWALLS</span><span class="text-violet-400">◆</span>
+    <span>VULNERABILITY MANAGEMENT</span><span class="text-cyan-400">◆</span><span>PYTHON · JAVASCRIPT</span><span class="text-violet-400">◆</span>
+    <span>AI-ASSISTED WORKFLOWS</span><span class="text-cyan-400">◆</span>
+  </div>
+</section>
 
-            <div class="space-y-12 relative before:absolute before:top-0 before:left-4 md:before:left-6 before:h-full before:w-0.5 before:bg-slate-800">
-                <div class="relative pl-12 md:pl-16 group">
-                    <div class="absolute top-1 left-2 md:left-4 w-4 h-4 rounded-full bg-darkBg border-2 border-accentCyan group-hover:bg-accentCyan transition-colors duration-300 z-10"></div>
-                    <div class="p-6 bg-cardBg rounded-xl border border-slate-800 group-hover:border-slate-700 transition-colors duration-300">
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
-                            <div>
-                                <h3 class="text-lg font-bold text-white group-hover:text-accentCyan transition-colors duration-300">SOC Surveillance & Infrastructure Analyst</h3>
-                                <div class="text-sm text-slate-400">Confidential Corporate Site — Dubai, UAE</div>
-                            </div>
-                            <div class="px-3 py-1 bg-slate-900 rounded-full text-xs text-slate-400 font-mono border border-slate-800">OCTOBER 2023 – PRESENT</div>
-                        </div>
-                        <ul class="space-y-2 text-sm text-slate-400 list-disc list-inside">
-                            <li class="hover:text-slate-300 transition-colors">Architected high-availability monitoring workflows for enterprise IP surveillance systems.</li>
-                            <li class="hover:text-slate-300 transition-colors">Analyzed network diagnostic logs, system packet drops, and anomalies to prevent perimeter breaches.</li>
-                            <li class="hover:text-slate-300 transition-colors">Configured operational metrics to minimize localized bandwidth strain over distribution paths.</li>
-                        </ul>
-                    </div>
-                </div>
+<!-- ABOUT -->
+<section id="about" class="relative py-24 scroll-mt-20">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 grid lg:grid-cols-[.9fr_1.1fr] gap-12">
+    <div class="reveal">
+      <p class="font-mono text-xs tracking-[.25em] text-cyan-300">01 — ABOUT</p>
+      <h2 class="mt-4 text-4xl sm:text-5xl font-black text-white leading-tight">Physical security depth.<br><span class="grad">Digital security mindset.</span></h2>
+    </div>
+    <div class="reveal space-y-5 text-slate-400 leading-relaxed text-[17px]">
+      <p>Most analysts see one side of the estate. My career has run on both: control-room surveillance and infrastructure security in Dubai, IT support at Nestlé Pakistan, and remote security supervision for a UK operation — underpinned by a B.Sc in Computer Science and a postgraduate certificate in cybersecurity.</p>
+      <p>That blend is the point. I understand how a camera estate fails, how a network is segmented, and how an alert becomes an incident — so triage is grounded in how systems actually behave, not just what a dashboard says.</p>
+      <p>Outside the control room I build: small, focused, open-source tools for log triage, phishing analysis, IOC extraction and CCTV health, plus a pack of 12 defensive AI skills for analyst workflows.</p>
+      <div class="grid sm:grid-cols-3 gap-4 pt-2">
+        <div class="glass rounded-2xl p-5"><p class="text-white font-bold">Based in</p><p class="text-sm mt-1">Dubai, UAE</p></div>
+        <div class="glass rounded-2xl p-5"><p class="text-white font-bold">Languages</p><p class="text-sm mt-1">English C1 · Urdu &amp; Punjabi native</p></div>
+        <div class="glass rounded-2xl p-5"><p class="text-white font-bold">Licence</p><p class="text-sm mt-1">SIRA CCTV Operator, Dubai</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <div class="relative pl-12 md:pl-16 group">
-                    <div class="absolute top-1 left-2 md:left-4 w-4 h-4 rounded-full bg-darkBg border-2 border-accentBlue group-hover:bg-accentBlue transition-colors duration-300 z-10"></div>
-                    <div class="p-6 bg-cardBg rounded-xl border border-slate-800 group-hover:border-slate-700 transition-colors duration-300">
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-4">
-                            <div>
-                                <h3 class="text-lg font-bold text-white group-hover:text-accentBlue transition-colors duration-300">Infrastructure Security Specialist & Team Lead</h3>
-                                <div class="text-sm text-slate-400">Transguard Group — Dubai, UAE</div>
-                            </div>
-                            <div class="px-3 py-1 bg-slate-900 rounded-full text-xs text-slate-400 font-mono border border-slate-800">AUGUST 2022 – OCTOBER 2023</div>
-                        </div>
-                        <ul class="space-y-2 text-sm text-slate-400 list-disc list-inside">
-                            <li class="hover:text-slate-300 transition-colors">Supervised access parameters and localized matrix controls across high-value client installations.</li>
-                            <li class="hover:text-slate-300 transition-colors">Executed technical risk assessments, profiling hardware nodes to safeguard physical networks.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+<!-- EXPERIENCE -->
+<section id="experience" class="relative py-24 bg-white/[.015] border-y border-white/[.06] scroll-mt-20 overflow-hidden">
+  <div class="orb w-[420px] h-[420px] bg-violet-600/25 -left-40 top-24" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+    <p class="reveal font-mono text-xs tracking-[.25em] text-cyan-300">02 — EXPERIENCE</p>
+    <h2 class="reveal mt-4 text-4xl sm:text-5xl font-black text-white">Where I&rsquo;ve <span class="grad">stood watch</span></h2>
+
+    <ol class="mt-14 relative border-l border-white/10 ml-2 space-y-10">
+      <li class="reveal relative pl-10">
+        <span class="timeline-dot absolute -left-[7px] top-7 w-3.5 h-3.5 rounded-full grad-bg" aria-hidden="true"></span>
+        <article class="card glass rounded-3xl p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-xl font-bold text-white">SOC Surveillance &amp; Infrastructure Analyst</h3>
+            <time class="font-mono text-sm text-cyan-300">Oct 2023 — Present</time>
+          </div>
+          <p class="text-slate-400 mt-1">Confidential corporate site · Dubai, UAE</p>
+          <p class="text-slate-400 mt-4 leading-relaxed">Surveillance operations and security-infrastructure oversight at a confidential corporate site: live monitoring, alert triage and escalation, and the health of the camera / NVR / VMS estate that the operation depends on.</p>
+          <div class="flex flex-wrap gap-2 mt-5 text-xs"><span class="chip rounded-full px-3 py-1">SOC monitoring</span><span class="chip rounded-full px-3 py-1">Alert triage</span><span class="chip rounded-full px-3 py-1">CCTV / VMS</span><span class="chip rounded-full px-3 py-1">Escalation</span></div>
+        </article>
+      </li>
+      <li class="reveal relative pl-10">
+        <span class="timeline-dot absolute -left-[7px] top-7 w-3.5 h-3.5 rounded-full grad-bg" aria-hidden="true"></span>
+        <article class="card glass rounded-3xl p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-xl font-bold text-white">Infrastructure Security Specialist &amp; Team Lead</h3>
+            <time class="font-mono text-sm text-cyan-300">Aug 2022 — Oct 2023</time>
+          </div>
+          <p class="text-slate-400 mt-1">Transguard Group · Dubai, UAE</p>
+          <p class="text-slate-400 mt-4 leading-relaxed">Led a security team while specialising in infrastructure security — surveillance systems, access and site protection operations delivered to corporate standards in a high-compliance environment.</p>
+          <div class="flex flex-wrap gap-2 mt-5 text-xs"><span class="chip rounded-full px-3 py-1">Team leadership</span><span class="chip rounded-full px-3 py-1">Infrastructure security</span><span class="chip rounded-full px-3 py-1">Compliance</span></div>
+        </article>
+      </li>
+      <li class="reveal relative pl-10">
+        <span class="timeline-dot absolute -left-[7px] top-7 w-3.5 h-3.5 rounded-full grad-bg" aria-hidden="true"></span>
+        <article class="card glass rounded-3xl p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-xl font-bold text-white">Junior IT Specialist</h3>
+            <time class="font-mono text-sm text-cyan-300">Feb 2022 — Feb 2023</time>
+          </div>
+          <p class="text-slate-400 mt-1">Nestlé Pakistan</p>
+          <p class="text-slate-400 mt-4 leading-relaxed">IT support inside a global FMCG operation — the systems, networks and user-facing troubleshooting that later made security infrastructure work second nature.</p>
+          <div class="flex flex-wrap gap-2 mt-5 text-xs"><span class="chip rounded-full px-3 py-1">IT support</span><span class="chip rounded-full px-3 py-1">Networks</span><span class="chip rounded-full px-3 py-1">Troubleshooting</span></div>
+        </article>
+      </li>
+      <li class="reveal relative pl-10">
+        <span class="timeline-dot absolute -left-[7px] top-7 w-3.5 h-3.5 rounded-full grad-bg" aria-hidden="true"></span>
+        <article class="card glass rounded-3xl p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-xl font-bold text-white">Remote Security Supervisor</h3>
+            <time class="font-mono text-sm text-cyan-300">Jun — Dec 2021</time>
+          </div>
+          <p class="text-slate-400 mt-1">Nationwide Security · UK (remote)</p>
+          <p class="text-slate-400 mt-4 leading-relaxed">Remote supervision of security operations for a UK provider — monitoring, coordination and reporting across sites from a distance, where clear escalation and written records carry the shift.</p>
+          <div class="flex flex-wrap gap-2 mt-5 text-xs"><span class="chip rounded-full px-3 py-1">Remote operations</span><span class="chip rounded-full px-3 py-1">Supervision</span><span class="chip rounded-full px-3 py-1">Reporting</span></div>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-24 scroll-mt-20 relative overflow-hidden">
+  <div class="orb w-[420px] h-[420px] bg-cyan-500/20 -right-40 top-20" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+    <p class="reveal font-mono text-xs tracking-[.25em] text-cyan-300">03 — SKILLS</p>
+    <h2 class="reveal mt-4 text-4xl sm:text-5xl font-black text-white">Analyst toolkit, <span class="grad">honestly graded</span></h2>
+    <p class="reveal mt-4 max-w-2xl text-slate-400">Bars reflect day-to-day working depth — strongest where I operate daily, labelled as basics where I&rsquo;m still building.</p>
+
+    <div class="mt-12 grid lg:grid-cols-2 gap-6">
+      <div class="reveal card glass rounded-3xl p-7">
+        <h3 class="font-bold text-white text-lg">🛡️ Security Operations</h3>
+        <div class="mt-6 space-y-5" data-skill-group>
+          <div><div class="flex justify-between text-sm"><span>SOC alert triage</span><span class="text-cyan-300 font-mono">90%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="90"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>Log analysis &amp; SIEM detection</span><span class="text-cyan-300 font-mono">85%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="85"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>Phishing investigation</span><span class="text-cyan-300 font-mono">85%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="85"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>Incident response</span><span class="text-cyan-300 font-mono">80%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="80"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>Threat intel / IOC handling</span><span class="text-cyan-300 font-mono">78%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="78"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>Vulnerability management</span><span class="text-cyan-300 font-mono">72%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="72"></div></div></div>
         </div>
-    </section>
+      </div>
 
-    <section id="projects" class="py-20 bg-slate-900/50 border-y border-slate-800 px-6">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl font-bold text-white mb-2 text-center md:text-left">Technical Projects</h2>
-            <div class="w-20 h-1 bg-gradient-to-r from-accentCyan to-accentBlue mb-12 mx-auto md:mx-0"></div>
-
-            <div class="project-intro-row">
-                <p class="project-section-intro">Three security design proposals explore evidence-first triage, read-only identity reviews, and telemetry health. Each includes a software design, architecture diagrams, and a synthetic-data concept mockup.</p>
-                <a class="projects-index-link" href="https://github.com/SSatti38/Salahuddin-Satti-Portfolio-IT/blob/main/projects/README.md" target="_blank" rel="noopener noreferrer">Browse the project index <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-accentCyan/40 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-accentCyan group-hover:bg-accentCyan group-hover:text-darkBg transition-all duration-300">
-                                <i class="fa-solid fa-mobile-screen-button text-lg"></i>
-                            </div>
-                            <span class="text-[10px] font-semibold tracking-wider bg-cyan-500/10 text-accentCyan border border-cyan-500/20 px-2 py-0.5 rounded-full uppercase">Final Year Project</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-accentCyan transition-colors">Kids Colouring Application</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                            Developed an interactive mobile application optimized exclusively for the iOS platform using native layouts, child-safe interaction patterns, and fluid state rendering.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-2">
-                        <span class="text-xs font-mono text-slate-500 bg-darkBg px-2 py-1 rounded border border-slate-800">iOS</span>
-                        <span class="text-xs font-mono text-slate-500 bg-darkBg px-2 py-1 rounded border border-slate-800">Swift (Basics)</span>
-                    </div>
-                </div>
-
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-accentCyan/40 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-accentCyan group-hover:bg-accentCyan group-hover:text-darkBg transition-all duration-300">
-                                <i class="fa-solid fa-robot text-lg"></i>
-                            </div>
-                            <span class="text-[10px] font-semibold tracking-wider bg-blue-500/10 text-accentBlue border border-blue-500/20 px-2 py-0.5 rounded-full uppercase">Independent</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-accentCyan transition-colors">Cybersecurity AI Scanner</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                            Engineered an automated website vulnerabilities and threats scanner using machine learning to parse configuration scripts, audit network layers, and map exploit risk rules.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-2">
-                        <span class="text-xs font-mono text-slate-500 bg-darkBg px-2 py-1 rounded border border-slate-800">AI / ML</span>
-                        <span class="text-xs font-mono text-slate-500 bg-darkBg px-2 py-1 rounded border border-slate-800">Python (Basics)</span>
-                    </div>
-                </div>
-
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-accentCyan/40 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-accentCyan group-hover:bg-accentCyan group-hover:text-darkBg transition-all duration-300">
-                                <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
-                            </div>
-                            <span class="text-[10px] font-semibold tracking-wider bg-blue-500/10 text-accentBlue border border-blue-500/20 px-2 py-0.5 rounded-full uppercase">Independent</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-accentCyan transition-colors">AI-Driven Web Design</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                            Designed and deployed high-performance web spaces through automated code layouts, modern styling structures, and clean, modular user interface flows.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-2">
-                        <span class="text-xs font-mono text-slate-500 bg-darkBg px-2 py-1 rounded border border-slate-800">AI Frameworks</span>
-                        <span class="text-xs font-mono text-slate-500 bg-darkBg px-2 py-1 rounded border border-slate-800">HTML / CSS</span>
-                        <span class="text-xs font-mono text-slate-500 bg-darkBg px-2 py-1 rounded border border-slate-800">JS (Basics)</span>
-                    </div>
-                </div>
-
-                <article class="project-blueprint-card project-blueprint-card--triage p-6 rounded-xl border border-slate-800 flex flex-col justify-between group" aria-labelledby="project-triagesignal">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-accentCyan group-hover:bg-accentCyan group-hover:text-darkBg transition-all duration-300">
-                                <i class="fa-solid fa-magnifying-glass-chart text-lg" aria-hidden="true"></i>
-                            </div>
-                            <span class="text-[10px] font-semibold tracking-wider bg-violet-500/10 text-violet-300 border border-violet-500/20 px-2 py-0.5 rounded-full uppercase">Local MVP · Not SaaS</span>
-                        </div>
-                        <div class="project-card-category text-xs font-semibold tracking-wide mb-2">Security Operations</div>
-                        <h3 id="project-triagesignal" class="text-lg font-bold text-white mb-2 group-hover:text-accentCyan transition-colors">TriageSignal — Evidence-First SOC Alert Triage</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-4">The concept now includes a local, synthetic-data MVP implementation for source-linked human review. It is not deployed SaaS; the static prototype remains separate. No AI calls, live integrations, or response actions.</p>
-                        <div class="project-chip-list" role="list" aria-label="TriageSignal design characteristics"><span class="project-chip" role="listitem">Read-only context</span><span class="project-chip" role="listitem">Advisory AI</span><span class="project-chip" role="listitem">Human-reviewed</span></div>
-                    </div>
-                    <div class="project-card-links flex flex-wrap gap-3 pt-2 text-sm font-semibold">
-                        <a href="https://github.com/SSatti38/Salahuddin-Satti-Portfolio-IT/blob/main/projects/security-operations/TriageSignal/README.md" target="_blank" rel="noopener noreferrer">Read design proposal <i class="fa-solid fa-arrow-up-right-from-square ml-1" aria-hidden="true"></i></a>
-                        <a href="projects/security-operations/TriageSignal/prototype/index.html">Open static mockup <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i></a>
-                    </div>
-                </article>
-
-                <article class="project-blueprint-card project-blueprint-card--atlas p-6 rounded-xl border border-slate-800 flex flex-col justify-between group" aria-labelledby="project-accessatlas">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-accentCyan group-hover:bg-accentCyan group-hover:text-darkBg transition-all duration-300">
-                                <i class="fa-solid fa-id-card-clip text-lg" aria-hidden="true"></i>
-                            </div>
-                            <span class="text-[10px] font-semibold tracking-wider bg-violet-500/10 text-violet-300 border border-violet-500/20 px-2 py-0.5 rounded-full uppercase">Local MVP · Not SaaS</span>
-                        </div>
-                        <div class="project-card-category text-xs font-semibold tracking-wide mb-2">Identity Governance</div>
-                        <h3 id="project-accessatlas" class="text-lg font-bold text-white mb-2 group-hover:text-accentCyan transition-colors">AccessAtlas — Read-Only Identity Access Reviews</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-4">The concept now includes a local, synthetic-data MVP for human access review and decision evidence. It is not deployed SaaS; the existing static prototype remains separate. No provider write or account changes.</p>
-                        <div class="project-chip-list" role="list" aria-label="AccessAtlas design characteristics"><span class="project-chip" role="listitem">Read-only providers</span><span class="project-chip" role="listitem">Human decisions</span><span class="project-chip" role="listitem">Audit evidence</span></div>
-                    </div>
-                    <div class="project-card-links flex flex-wrap gap-3 pt-2 text-sm font-semibold">
-                        <a href="https://github.com/SSatti38/Salahuddin-Satti-Portfolio-IT/blob/main/projects/identity-governance/AccessAtlas/README.md" target="_blank" rel="noopener noreferrer">Read design proposal <i class="fa-solid fa-arrow-up-right-from-square ml-1" aria-hidden="true"></i></a>
-                        <a href="projects/identity-governance/AccessAtlas/prototype/index.html">Open static mockup <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i></a>
-                    </div>
-                </article>
-
-                <article class="project-blueprint-card project-blueprint-card--logpulse p-6 rounded-xl border border-slate-800 flex flex-col justify-between group" aria-labelledby="project-logpulse">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-accentCyan group-hover:bg-accentCyan group-hover:text-darkBg transition-all duration-300">
-                                <i class="fa-solid fa-wave-square text-lg" aria-hidden="true"></i>
-                            </div>
-                            <span class="text-[10px] font-semibold tracking-wider bg-violet-500/10 text-violet-300 border border-violet-500/20 px-2 py-0.5 rounded-full uppercase">Local MVP · Not SaaS</span>
-                        </div>
-                        <div class="project-card-category text-xs font-semibold tracking-wide mb-2">Telemetry Resilience</div>
-                        <h3 id="project-logpulse" class="text-lg font-bold text-white mb-2 group-hover:text-accentCyan transition-colors">LogPulse — Security Telemetry Health</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed mb-4">The concept now includes a local, synthetic-data MVP for freshness, parser, backlog, and mapping-health metadata. It is not deployed SaaS; the existing prototype remains separate. No production ingestion, detection execution, or response actions.</p>
-                        <div class="project-chip-list" role="list" aria-label="LogPulse design characteristics"><span class="project-chip" role="listitem">Metadata-first</span><span class="project-chip" role="listitem">Visibility health</span><span class="project-chip" role="listitem">No response actions</span></div>
-                    </div>
-                    <div class="project-card-links flex flex-wrap gap-3 pt-2 text-sm font-semibold">
-                        <a href="https://github.com/SSatti38/Salahuddin-Satti-Portfolio-IT/blob/main/projects/telemetry-resilience/LogPulse/README.md" target="_blank" rel="noopener noreferrer">Read design proposal <i class="fa-solid fa-arrow-up-right-from-square ml-1" aria-hidden="true"></i></a>
-                        <a href="projects/telemetry-resilience/LogPulse/prototype/index.html">Open static mockup <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i></a>
-                    </div>
-                </article>
-            </div>
+      <div class="reveal card glass rounded-3xl p-7">
+        <h3 class="font-bold text-white text-lg">📡 Infrastructure &amp; Build</h3>
+        <div class="mt-6 space-y-5" data-skill-group>
+          <div><div class="flex justify-between text-sm"><span>IP camera / NVR / VMS infrastructure</span><span class="text-cyan-300 font-mono">92%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="92"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>Networking — TCP/IP, DNS, firewalls, NAC</span><span class="text-cyan-300 font-mono">80%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="80"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>AI-assisted workflows &amp; automation</span><span class="text-cyan-300 font-mono">85%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="85"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>Python / JavaScript / HTML / CSS (basics)</span><span class="text-cyan-300 font-mono">68%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="68"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>Cloud security &amp; IAM review (basics)</span><span class="text-cyan-300 font-mono">60%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="60"></div></div></div>
+          <div><div class="flex justify-between text-sm"><span>Swift (basics)</span><span class="text-cyan-300 font-mono">55%</span></div><div class="h-2 mt-2 rounded-full bg-white/10"><div class="skill-fill h-full rounded-full grad-bg" data-level="55"></div></div></div>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <section id="certifications" class="py-20 px-6">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-bold text-white mb-2">Professional Certifications & Licenses</h2>
-            <div class="w-20 h-1 bg-gradient-to-r from-accentCyan to-accentBlue mb-12"></div>
+    <div class="reveal mt-6 flex flex-wrap gap-2 text-sm">
+      <span class="chip rounded-full px-3.5 py-1.5">SOC triage</span><span class="chip rounded-full px-3.5 py-1.5">SIEM</span>
+      <span class="chip rounded-full px-3.5 py-1.5">Phishing IR</span><span class="chip rounded-full px-3.5 py-1.5">IOC extraction</span>
+      <span class="chip rounded-full px-3.5 py-1.5">NVR / VMS</span><span class="chip rounded-full px-3.5 py-1.5">NAC</span>
+      <span class="chip rounded-full px-3.5 py-1.5">Firewalls</span><span class="chip rounded-full px-3.5 py-1.5">Python</span>
+      <span class="chip rounded-full px-3.5 py-1.5">JavaScript</span><span class="chip rounded-full px-3.5 py-1.5">AI automation</span>
+    </div>
+  </div>
+</section>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-slate-700 transition-colors">
-                    <div class="text-accentCyan mb-3"><i class="fa-solid fa-id-card text-2xl"></i></div>
-                    <h3 class="text-base font-bold text-white">SIRA CCTV Operator License & Training</h3>
-                    <div class="text-xs text-slate-400 mt-1">Security Industry Regulatory Agency — Dubai, UAE</div>
-                </div>
+<!-- PROJECTS -->
+<section id="projects" class="py-24 bg-white/[.015] border-y border-white/[.06] scroll-mt-20 relative overflow-hidden">
+  <div class="orb w-[460px] h-[460px] bg-violet-600/20 -left-48 bottom-0" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+    <p class="reveal font-mono text-xs tracking-[.25em] text-cyan-300">04 — PROJECTS</p>
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 class="reveal mt-4 text-4xl sm:text-5xl font-black text-white">Built in the open,<br><span class="grad">labelled honestly</span></h2>
+      <p class="reveal max-w-md text-slate-400">Public repositories link straight to GitHub. Concepts and synthetic-data MVPs say so — no inflated claims.</p>
+    </div>
 
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-slate-700 transition-colors">
-                    <div class="text-accentCyan mb-3"><i class="fa-solid fa-fire-extinguisher text-2xl"></i></div>
-                    <h3 class="text-base font-bold text-white">Fire and Safety Compliance Training</h3>
-                    <div class="text-xs text-slate-400 mt-1">Corporate Crisis Management Frameworks — Dubai, UAE</div>
-                </div>
+    <div class="reveal mt-10 flex flex-wrap gap-2.5" role="group" aria-label="Filter projects by category">
+      <button class="filter-btn chip rounded-full px-4 py-2 text-sm" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn chip rounded-full px-4 py-2 text-sm" data-filter="soc" aria-pressed="false">SOC Tools</button>
+      <button class="filter-btn chip rounded-full px-4 py-2 text-sm" data-filter="physical" aria-pressed="false">Physical Security</button>
+      <button class="filter-btn chip rounded-full px-4 py-2 text-sm" data-filter="automation" aria-pressed="false">Automation &amp; Web</button>
+      <button class="filter-btn chip rounded-full px-4 py-2 text-sm" data-filter="concepts" aria-pressed="false">Concepts</button>
+    </div>
+    <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
 
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-slate-700 transition-colors md:col-span-2">
-                    <div class="text-accentCyan mb-2"><i class="fa-solid fa-shield-halved text-2xl"></i></div>
-                    <h3 class="text-base font-bold text-white">The Complete Cyber Security Course: Hackers Exposed!</h3>
-                    <div class="text-xs text-slate-400 mt-1">Instructor: Nathan House (CEO of StationX) | Udemy Verification</div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div id="project-grid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><!-- cards injected by script; noscript fallback below --></div>
+    <noscript>
+      <p class="mt-8 text-slate-300">Projects: <a class="text-cyan-300 underline" href="https://github.com/SSatti38">browse all repositories on GitHub</a> — including sentinel-log-triage, phishlens-email-analyzer, ioc-extractor, cctv-health-monitor and cybersecurity-ai-skills-pack.</p>
+    </noscript>
+  </div>
+</section>
 
-    <section id="education" class="py-20 bg-slate-900/50 border-t border-slate-800 px-6">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-bold text-white mb-2">Education & Academic Credentials</h2>
-            <div class="w-20 h-1 bg-gradient-to-r from-accentCyan to-accentBlue mb-12"></div>
+<!-- CREDENTIALS -->
+<section id="credentials" class="py-24 scroll-mt-20">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <p class="reveal font-mono text-xs tracking-[.25em] text-cyan-300">05 — CREDENTIALS</p>
+    <h2 class="reveal mt-4 text-4xl sm:text-5xl font-black text-white">Education &amp; <span class="grad">certifications</span></h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-slate-700 transition-colors">
-                    <div class="text-accentCyan mb-2"><i class="fa-solid fa-graduation-cap text-2xl"></i></div>
-                    <h3 class="text-lg font-bold text-white">B.S. in Computer Science (BSCS)</h3>
-                    <div class="text-sm text-slate-400 mt-1">Pir Meher Ali Shah Arid Agricultural University</div>
-                    <div class="text-xs text-slate-500 mt-2 font-mono">FEBRUARY 2017 – FEBRUARY 2021</div>
-                    <div class="mt-4 inline-flex items-center text-xs text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-                        <i class="fa-solid fa-circle-check mr-1.5"></i> Attested: HEC, PK MOFA & UAE MOFA
-                    </div>
-                </div>
+    <div class="mt-12 grid md:grid-cols-2 gap-6">
+      <article class="reveal card glass rounded-3xl p-7">
+        <p class="text-3xl" aria-hidden="true">🎓</p>
+        <h3 class="mt-4 text-lg font-bold text-white">B.Sc Computer Science</h3>
+        <p class="text-slate-400 mt-1">PMAS Arid Agriculture University, Rawalpindi · 2017–2021</p>
+        <p class="text-sm text-slate-500 mt-3">Degree attested: HEC · Pakistan MOFA · UAE MOFA.</p>
+      </article>
+      <article class="reveal card glass rounded-3xl p-7">
+        <p class="text-3xl" aria-hidden="true">🔐</p>
+        <h3 class="mt-4 text-lg font-bold text-white">PG Certificate, Cybersecurity</h3>
+        <p class="text-slate-400 mt-1">Air University, Islamabad · 2021–2022</p>
+        <p class="text-sm text-slate-500 mt-3">Postgraduate study bridging computer science into defensive security practice.</p>
+      </article>
+    </div>
 
-                <div class="p-6 bg-cardBg rounded-xl border border-slate-800 hover:border-slate-700 transition-colors">
-                    <div class="text-accentCyan mb-2"><i class="fa-solid fa-user-shield text-2xl"></i></div>
-                    <h3 class="text-lg font-bold text-white">Post-Graduate Certificate: Cybersecurity</h3>
-                    <div class="text-sm text-slate-400 mt-1">Air University, Islamabad, Pakistan</div>
-                    <div class="text-xs text-slate-500 mt-2 font-mono">AUGUST 2021 – JANUARY 2022</div>
-                    <div class="text-xs text-slate-400 mt-3 italic">SOC Environments, Threat Engineering & Vulnerability Assessment</div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <ul class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <li class="reveal card glass rounded-3xl p-6"><p class="text-2xl" aria-hidden="true">📹</p><h3 class="mt-3 font-bold text-white">SIRA CCTV Operator Licence</h3><p class="text-sm text-slate-400 mt-1">Dubai, UAE</p></li>
+      <li class="reveal card glass rounded-3xl p-6"><p class="text-2xl" aria-hidden="true">🦺</p><h3 class="mt-3 font-bold text-white">Fire &amp; Safety Compliance Training</h3><p class="text-sm text-slate-400 mt-1">Workplace safety &amp; compliance</p></li>
+      <li class="reveal card glass rounded-3xl p-6"><p class="text-2xl" aria-hidden="true">⛑️</p><h3 class="mt-3 font-bold text-white">First Aid</h3><p class="text-sm text-slate-400 mt-1">Certified first-aid training</p></li>
+      <li class="reveal card glass rounded-3xl p-6"><p class="text-2xl" aria-hidden="true">💻</p><h3 class="mt-3 font-bold text-white">Complete Cyber Security Course</h3><p class="text-sm text-slate-400 mt-1">Udemy — Nathan House / StationX</p></li>
+    </ul>
+  </div>
+</section>
 
-    <footer class="bg-darkBg border-t border-slate-800 py-8 text-center text-xs text-slate-600">
-        <div>&copy; 2026 Salah Ud Din Satti. All rights reserved.</div>
-    </footer>
+<!-- CONTACT -->
+<section id="contact" class="relative py-24 scroll-mt-20 overflow-hidden">
+  <div class="absolute inset-0 grid-bg" aria-hidden="true"></div>
+  <div class="orb w-[520px] h-[520px] bg-cyan-500/25 left-1/2 -translate-x-1/2 -bottom-72" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-4xl px-5 text-center">
+    <p class="reveal font-mono text-xs tracking-[.25em] text-cyan-300">06 — CONTACT</p>
+    <h2 class="reveal mt-4 text-4xl sm:text-6xl font-black text-white leading-tight">Let&rsquo;s talk <span class="grad">security.</span></h2>
+    <p class="reveal mt-5 text-slate-400 text-lg max-w-2xl mx-auto">SOC operations, surveillance infrastructure, defensive tooling — or a tool idea worth building. My inbox is open.</p>
+    <div class="reveal mt-9 flex flex-wrap justify-center gap-3">
+      <a href="mailto:salahuddin.satti1798@gmail.com" class="grad-bg text-slate-950 font-bold px-7 py-3.5 rounded-full hover:opacity-90 shadow-glow">✉️ salahuddin.satti1798@gmail.com</a>
+      <a href="https://www.linkedin.com/in/salahuddin-satti-308321147" target="_blank" rel="noopener" class="glass px-7 py-3.5 rounded-full font-semibold hover:border-cyan-300/50">LinkedIn ↗</a>
+      <a href="https://github.com/SSatti38" target="_blank" rel="noopener" class="glass px-7 py-3.5 rounded-full font-semibold hover:border-violet-300/50">GitHub ↗</a>
+    </div>
+    <p class="reveal mt-7 text-sm text-slate-500">Also: <a class="text-cyan-300 hover:underline" href="https://whateverdigistudioco.gumroad.com" target="_blank" rel="noopener">Digital products ↗</a></p>
+  </div>
+</section>
+</main>
 
-    <script>
-        const structuralData = [
-            "SOC Surveillance Analyst",
-            "Infrastructure Security Specialist",
-            "B.S. Computer Science Graduate",
-            "Cybersecurity Certificate Specialist"
-        ];
+<footer class="border-t border-white/[.07] py-10">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+    <p>© 2026 Salahuddin Satti · Dubai, UAE</p>
+    <nav class="flex gap-6" aria-label="Footer">
+      <a class="hover:text-slate-200" href="https://github.com/SSatti38" target="_blank" rel="noopener">GitHub</a>
+      <a class="hover:text-slate-200" href="https://www.linkedin.com/in/salahuddin-satti-308321147" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="hover:text-slate-200" href="mailto:salahuddin.satti1798@gmail.com">Email</a>
+      <a class="hover:text-slate-200" href="#top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
 
-        let arrayIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const targetElement = document.getElementById("typewriter");
+<button id="to-top" class="fixed bottom-6 right-6 z-50 grad-bg text-slate-950 font-black w-12 h-12 rounded-full shadow-glow opacity-0 pointer-events-none transition-opacity duration-300" aria-label="Back to top">↑</button>
 
-        function handleTypewriterEffect() {
-            const currentString = structuralData[arrayIndex];
-            
-            if (isDeleting) {
-                targetElement.textContent = currentString.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                targetElement.textContent = currentString.substring(0, charIndex + 1);
-                charIndex++;
-            }
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) document.documentElement.classList.add("reduced");
 
-            let typingSpeed = isDeleting ? 30 : 75;
+  /* ---------- Projects data (real repos + honestly labelled concepts) ---------- */
+  var GH = "https://github.com/SSatti38/";
+  var projects = [
+    { name:"sentinel-log-triage", cat:"soc", icon:"🛰️", title:"Sentinel Log Triage", desc:"Security log triage tool — parses noisy logs and surfaces the events an analyst should look at first.", tags:["Log analysis","Triage"], url:GH+"sentinel-log-triage" },
+    { name:"phishlens-email-analyzer", cat:"soc", icon:"🎣", title:"PhishLens Email Analyzer", desc:"Phishing email analyzer — inspects headers, links and indicators to support a fast, evidence-based verdict.", tags:["Phishing","Email security"], url:GH+"phishlens-email-analyzer" },
+    { name:"ioc-extractor", cat:"soc", icon:"🧬", title:"IOC Extractor", desc:"Pulls indicators of compromise — IPs, domains, hashes, URLs — out of raw text and reports for threat-intel handling.", tags:["Threat intel","IOC"], url:GH+"ioc-extractor" },
+    { name:"incident-timeline-builder", cat:"soc", icon:"🕒", title:"Incident Timeline Builder", desc:"Turns scattered incident events into a clean chronological timeline for response and reporting.", tags:["Incident response","Reporting"], url:GH+"incident-timeline-builder" },
+    { name:"file-integrity-sentinel", cat:"soc", icon:"🧱", title:"File Integrity Sentinel", desc:"Watches files for unexpected change — a lightweight integrity-monitoring sentinel for critical paths.", tags:["Integrity","Monitoring"], url:GH+"file-integrity-sentinel" },
+    { name:"nmap-report-builder", cat:"soc", icon:"🗺️", title:"Nmap Report Builder", desc:"Converts Nmap scan output into readable reports for vulnerability-management follow-up.", tags:["Scanning","Vuln mgmt"], url:GH+"nmap-report-builder" },
+    { name:"secret-sweep", cat:"soc", icon:"🔑", title:"Secret Sweep", desc:"Secret scanner that sweeps code and files for leaked credentials before they become incidents.", tags:["Secret scanning","DevSecOps"], url:GH+"secret-sweep" },
+    { name:"password-strength-auditor", cat:"soc", icon:"🔐", title:"Password Strength Auditor", desc:"Audits password strength and flags weak patterns — awareness and hygiene in one small tool.", tags:["IAM","Awareness"], url:GH+"password-strength-auditor" },
+    { name:"cctv-health-monitor", cat:"physical", icon:"📹", title:"CCTV Health Monitor", desc:"Health monitoring for camera estates — the tool I wanted on shift: know a camera is down before an incident proves it.", tags:["CCTV","NVR / VMS","Uptime"], url:GH+"cctv-health-monitor" },
+    { name:"cybersecurity-ai-skills-pack", cat:"automation", icon:"🤖", title:"Cybersecurity AI Skills Pack", desc:"12 defensive AI skills for analyst workflows — SOC triage, phishing, IR, threat intel, SIEM, IAM, GRC and more.", tags:["AI skills","12 skills","Defensive"], url:GH+"cybersecurity-ai-skills-pack" },
+    { name:"env-config-doctor", cat:"automation", icon:"🩺", title:"Env Config Doctor", desc:"Diagnoses environment/config problems early, so deployments fail in checks instead of in production.", tags:["Automation","Config"], url:GH+"env-config-doctor" },
+    { name:"markdown-link-checker", cat:"automation", icon:"🔗", title:"Markdown Link Checker", desc:"Checks Markdown documentation for broken links — small automation that keeps docs trustworthy.", tags:["Automation","Docs"], url:GH+"markdown-link-checker" },
+    { name:"kids-colouring-ios", cat:"automation", icon:"🎨", title:"Kids Colouring — iOS App", desc:"Final-year project: a children's colouring app built in Swift. Where the building habit started.", tags:["Swift","iOS","Final-year project"], url:null, note:"Final-year project" },
+    { name:"triagesignal", cat:"concepts", icon:"📶", title:"TriageSignal — design proposal", desc:"Design proposal in Salahuddin-Satti-Portfolio-IT: a local, synthetic-data MVP exploring alert-triage UX. Not a SaaS product.", tags:["Design proposal","Synthetic-data MVP"], url:GH+"Salahuddin-Satti-Portfolio-IT", note:"Local MVP · synthetic data" },
+    { name:"accessatlas", cat:"concepts", icon:"🧭", title:"AccessAtlas — design proposal", desc:"Design proposal in Salahuddin-Satti-Portfolio-IT: a local, synthetic-data MVP for visualising access. Not a SaaS product.", tags:["Design proposal","Synthetic-data MVP"], url:GH+"Salahuddin-Satti-Portfolio-IT", note:"Local MVP · synthetic data" },
+    { name:"logpulse", cat:"concepts", icon:"💓", title:"LogPulse — design proposal", desc:"Design proposal in Salahuddin-Satti-Portfolio-IT: a local, synthetic-data MVP for log-health visualisation. Not a SaaS product.", tags:["Design proposal","Synthetic-data MVP"], url:GH+"Salahuddin-Satti-Portfolio-IT", note:"Local MVP · synthetic data" },
+    { name:"cybersecurity-ai-scanner", cat:"concepts", icon:"🧠", title:"Cybersecurity AI Scanner — concept", desc:"Concept only: an AI-assisted scanner idea with no public source. Not independently verifiable — listed for transparency, not as a shipped product.", tags:["Concept","No public source"], url:null, note:"Concept · not independently verifiable" }
+  ];
+  var catLabel = { soc:"SOC Tools", physical:"Physical Security", automation:"Automation & Web", concepts:"Concepts" };
 
-            if (!isDeleting && charIndex === currentString.length) {
-                typingSpeed = 2000; 
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                arrayIndex = (arrayIndex + 1) % structuralData.length;
-                typingSpeed = 400; 
-            }
+  var grid = document.getElementById("project-grid");
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function render(filter) {
+    var list = projects.filter(function(p){ return filter === "all" || p.cat === filter; });
+    grid.innerHTML = list.map(function(p){
+      var tags = p.tags.map(function(t){ return '<span class="chip rounded-full px-2.5 py-0.5 text-[11px] text-slate-300">'+esc(t)+'</span>'; }).join("");
+      var link = p.url
+        ? '<a href="'+p.url+'" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200">View on GitHub <span aria-hidden="true">↗</span></a>'
+        : '<p class="mt-5 text-sm text-slate-500">'+esc(p.note || "")+'</p>';
+      var note = (p.url && p.note) ? '<p class="mt-2 text-xs font-mono text-amber-300/90">'+esc(p.note)+'</p>' : "";
+      return '<article class="project-card card glass rounded-3xl p-6 flex flex-col" data-cat="'+p.cat+'">'
+        + '<div class="flex items-start justify-between gap-3"><span class="text-3xl" aria-hidden="true">'+p.icon+'</span>'
+        + '<span class="font-mono text-[11px] uppercase tracking-widest text-violet-300">'+catLabel[p.cat]+'</span></div>'
+        + '<h3 class="mt-4 font-bold text-white leading-snug">'+esc(p.title)+'</h3>'
+        + '<p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1">'+esc(p.desc)+'</p>'
+        + note
+        + '<div class="flex flex-wrap gap-1.5 mt-4">'+tags+'</div>'
+        + link + '</article>';
+    }).join("");
+    var status = document.getElementById("filter-status");
+    if (status) status.textContent = list.length + " projects shown";
+    attachTilt(grid.querySelectorAll(".project-card"));
+    if (!reduced && window.gsap) {
+      gsap.fromTo(grid.children, {opacity:0, y:22}, {opacity:1, y:0, duration:.55, stagger:.05, ease:"power3.out", overwrite:true, clearProps:"transform"});
+    }
+  }
 
-            setTimeout(handleTypewriterEffect, typingSpeed);
-        }
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".filter-btn").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      render(btn.getAttribute("data-filter"));
+    });
+  });
 
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        document.addEventListener("DOMContentLoaded", () => {
-            if (!reducedMotion.matches) handleTypewriterEffect();
+  /* ---------- Hover tilt (desktop, motion-safe) ---------- */
+  function attachTilt(cards){
+    if (reduced || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    cards.forEach(function(card){
+      if (card.dataset.tilt) return; card.dataset.tilt = "1";
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = "perspective(900px) rotateY(" + (x*6) + "deg) rotateX(" + (-y*6) + "deg) translateY(-3px)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  }
+  render("all");
+  attachTilt(document.querySelectorAll(".card"));
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById("menu-btn"), mobileMenu = document.getElementById("mobile-menu");
+  menuBtn.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("hidden") === false;
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  mobileMenu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ mobileMenu.classList.add("hidden"); menuBtn.setAttribute("aria-expanded","false"); });
+  });
+
+  /* ---------- Marquee: duplicate for seamless loop ---------- */
+  var marquee = document.getElementById("marquee");
+  if (!reduced) marquee.innerHTML += marquee.innerHTML;
+
+  /* ---------- Typing role rotator ---------- */
+  var roles = [
+    "SOC Surveillance & Infrastructure Analyst",
+    "SIEM Log Analyst & Alert Triage",
+    "Phishing Investigator",
+    "CCTV / NVR / VMS Infrastructure Specialist",
+    "Builder of Defensive AI Tools"
+  ];
+  var rotator = document.getElementById("rotator");
+  if (!reduced) {
+    var ri = 0, ci = roles[0].length, deleting = true;
+    (function type(){
+      var word = roles[ri];
+      if (deleting) { ci--; if (ci <= 0) { ci = 0; deleting = false; ri = (ri + 1) % roles.length; } }
+      else { ci++; if (ci >= roles[ri].length) { ci = roles[ri].length; deleting = true; rotator.textContent = roles[ri]; setTimeout(type, 2100); return; } }
+      rotator.textContent = roles[ri].slice(0, ci);
+      setTimeout(type, deleting ? 32 : 58);
+    })();
+  }
+
+  /* ---------- Counters + skill bars on view ---------- */
+  function animateCounter(el){
+    var target = parseInt(el.getAttribute("data-target"), 10);
+    if (reduced) { el.textContent = target; return; }
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1500, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      if (en.target.classList.contains("counter")) animateCounter(en.target);
+      if (en.target.hasAttribute("data-skill-group")) {
+        en.target.querySelectorAll(".skill-fill").forEach(function(bar){
+          bar.style.width = bar.getAttribute("data-level") + "%";
         });
+      }
+      io.unobserve(en.target);
+    });
+  }, { threshold: .35 });
+  document.querySelectorAll(".counter,[data-skill-group]").forEach(function(el){ io.observe(el); });
+  if (reduced) document.querySelectorAll(".skill-fill").forEach(function(b){ b.style.width = b.getAttribute("data-level") + "%"; });
 
-        // Matrix Background Canvas
-        const canvas = document.getElementById('matrixCanvas');
-        const ctx = canvas.getContext('2d');
+  /* ---------- Scroll progress + back to top ---------- */
+  var progress = document.getElementById("progress"), toTop = document.getElementById("to-top");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+    var show = h.scrollTop > 600;
+    toTop.style.opacity = show ? "1" : "0";
+    toTop.style.pointerEvents = show ? "auto" : "none";
+  }
+  window.addEventListener("scroll", onScroll, { passive:true }); onScroll();
+  toTop.addEventListener("click", function(){ window.scrollTo({ top:0, behavior: reduced ? "auto" : "smooth" }); });
 
-        function resizeCanvas() {
-            const parent = canvas.parentElement;
-            canvas.width = parent.offsetWidth;
-            canvas.height = parent.offsetHeight;
+  /* ---------- Custom cursor glow ---------- */
+  var glow = document.getElementById("cursor-glow");
+  if (!reduced && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    window.addEventListener("pointermove", function(e){
+      glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px";
+    }, { passive:true });
+  } else { glow.style.display = "none"; }
+
+  /* ---------- Canvas particle / grid hero ---------- */
+  var canvas = document.getElementById("hero-canvas");
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext("2d"), pts = [], W = 0, H = 0, mouse = { x:-9999, y:-9999 };
+    function resize(){
+      W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight;
+      var n = Math.min(90, Math.floor(W * H / 16000));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*1.6+.6 });
+    }
+    resize(); window.addEventListener("resize", resize);
+    canvas.parentElement.addEventListener("pointermove", function(e){
+      var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    canvas.parentElement.addEventListener("pointerleave", function(){ mouse.x = -9999; mouse.y = -9999; });
+    (function draw(){
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach(function(p){
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        var dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < 120 && d > 0) { p.x += dx / d * .6; p.y += dy / d * .6; }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(34,211,238,.75)"; ctx.fill();
+      });
+      for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) {
+        var a = pts[i], b = pts[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 130) {
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = "rgba(167,139,250," + (0.16 * (1 - dist / 130)) + ")";
+          ctx.lineWidth = 1; ctx.stroke();
         }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
+      }
+      requestAnimationFrame(draw);
+    })();
+  }
 
-        const matrixChars = "010101010101010110101X01SOCNVRIPDNS";
-        const alphabet = matrixChars.split("");
-        const fontSize = 14;
-        const columns = canvas.width / fontSize;
-        const rainDrops = Array(Math.floor(columns)).fill(1);
-
-        function drawMatrix() {
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.08)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#06b6d4'; 
-            ctx.font = fontSize + 'px monospace';
-
-            for (let i = 0; i < rainDrops.length; i++) {
-                const text = alphabet[Math.floor(Math.random() * alphabet.length)];
-                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
-
-                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.98) {
-                    rainDrops[i] = 0;
-                }
-                rainDrops[i]++;
-            }
-        }
-        if (!reducedMotion.matches) setInterval(drawMatrix, 33);
-    </script>
+  /* ---------- GSAP reveals ---------- */
+  if (!reduced && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray(".reveal").forEach(function(el){
+      gsap.to(el, {
+        opacity:1, y:0, duration:.9, ease:"power3.out",
+        scrollTrigger:{ trigger:el, start:"top 88%", once:true }
+      });
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.style.opacity = "1"; el.style.transform = "none"; });
+  }
+})();
+</script>
 </body>
 </html>
